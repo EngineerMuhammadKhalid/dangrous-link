@@ -1,0 +1,6 @@
+{
+  "name": "TraceLink",
+  "description": "Safe URL redirect tracer and hidden link inspector with suspicious-link risk scoring and local scan history.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
