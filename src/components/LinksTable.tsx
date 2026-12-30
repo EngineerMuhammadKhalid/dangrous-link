@@ -143,7 +143,7 @@ export function LinksTable({ links, onCopy, onInspectNext }: LinksTableProps) {
       <div className="space-y-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h2 id="hidden-links-heading" className="text-xl font-semibold text-ink">
+            <h2 id="hidden-links-heading" className="text-lg font-semibold text-ink">
               Hidden Links Explorer
             </h2>
             <p className="mt-1 text-sm text-ink-secondary max-w-[60ch]">

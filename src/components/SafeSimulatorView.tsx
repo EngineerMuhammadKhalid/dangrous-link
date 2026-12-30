@@ -67,7 +67,7 @@ export function SafeSimulatorView({ sourceDomain, buttons }: SafeSimulatorViewPr
     <div className="space-y-8">
       <section className="surface-elevated rounded-xl p-6 sm:p-8 space-y-5">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-semibold text-ink">
+          <h1 className="text-xl sm:text-2xl font-semibold text-ink">
             Safe Interaction Simulator
           </h1>
           <p className="mt-1.5 text-sm text-ink-secondary max-w-[64ch] leading-relaxed">

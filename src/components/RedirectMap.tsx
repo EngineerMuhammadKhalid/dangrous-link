@@ -43,7 +43,7 @@ export function RedirectMap({ result, onCopy }: RedirectMapProps) {
       <section aria-labelledby="redirect-map-heading" className="surface-elevated rounded-xl p-6 sm:p-8">
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-6 border-b border-rule">
           <div>
-            <h2 id="redirect-map-heading" className="text-xl font-semibold text-ink">
+            <h2 id="redirect-map-heading" className="text-lg font-semibold text-ink">
               Visual Redirect Map
             </h2>
             <p className="mt-1 text-sm text-ink-secondary max-w-[58ch]">

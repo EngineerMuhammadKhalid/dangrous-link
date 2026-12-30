@@ -47,7 +47,7 @@ export function DownloadInspector({
   return (
     <section aria-labelledby="download-inspector-heading" className="surface-elevated rounded-xl p-6 sm:p-8">
       <div className="pb-6 border-b border-rule">
-        <h2 id="download-inspector-heading" className="text-xl font-semibold text-ink">
+        <h2 id="download-inspector-heading" className="text-lg font-semibold text-ink">
           Download Inspector
         </h2>
         <p className="mt-1 text-sm text-ink-secondary max-w-[62ch]">

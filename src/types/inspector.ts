@@ -356,9 +356,55 @@ export interface InspectApiError {
   code: 'INVALID_URL' | 'BLOCKED_ADDRESS' | 'TIMEOUT' | 'NETWORK_ERROR' | 'RATE_LIMIT' | 'INTERNAL_ERROR';
 }
 
+export type ReadingSize = 'standard' | 'large' | 'xlarge';
+
 export interface UserSettings {
   theme: 'light' | 'dark' | 'system';
+  readingSize: ReadingSize;
   includeScriptUrls: boolean;
   followMetaRefresh: boolean;
   verifyDownloads: boolean;
+}
+
+export interface DomainTrustResult {
+  inputUrl: string;
+  hostname: string;
+  registrableDomain: string;
+  checkedAt: string;
+  trustLevel: 'good' | 'caution' | 'warning' | 'unknown';
+  headline: string;
+  summary: string;
+  ssl: {
+    usesHttps: boolean;
+    available: boolean;
+    valid: boolean | null;
+    issuer: string | null;
+    subject: string | null;
+    validFrom: string | null;
+    validTo: string | null;
+    daysRemaining: number | null;
+    hostnameMatches: boolean | null;
+    note: string;
+  };
+  registration: {
+    available: boolean;
+    registrar: string | null;
+    createdDate: string | null;
+    updatedDate: string | null;
+    expiresDate: string | null;
+    ageDays: number | null;
+    ageLabel: string;
+    isVeryNew: boolean;
+    source: 'RDAP' | 'unavailable';
+    note: string;
+  };
+  dns: {
+    hasIpv4: boolean;
+    hasIpv6: boolean;
+    hasMailServer: boolean;
+    ipCount: number;
+    mxCount: number;
+    note: string;
+  };
+  plainTips: string[];
 }

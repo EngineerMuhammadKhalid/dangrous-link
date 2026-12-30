@@ -1,5 +1,5 @@
-import { Monitor, Moon, Sun, Trash2 } from 'lucide-react';
-import type { UserSettings } from '../types/inspector';
+import { Monitor, Moon, Sun, Trash2, Type } from 'lucide-react';
+import type { ReadingSize, UserSettings } from '../types/inspector';
 
 interface SettingsViewProps {
   settings: UserSettings;
@@ -20,10 +20,16 @@ export function SettingsView({
     { key: 'system', label: 'System', icon: Monitor },
   ];
 
+  const sizeChoices: { key: ReadingSize; label: string; sample: string }[] = [
+    { key: 'standard', label: 'Standard', sample: '16px' },
+    { key: 'large', label: 'Large', sample: '18px' },
+    { key: 'xlarge', label: 'Extra Large', sample: '20px' },
+  ];
+
   return (
     <div className="max-w-2xl space-y-8">
       <div>
-        <h1 className="text-2xl sm:text-3xl font-semibold text-ink">Settings</h1>
+        <h1 className="text-xl sm:text-2xl font-semibold text-ink">Settings</h1>
         <p className="mt-1.5 text-sm text-ink-secondary">
           Customize how Link Detective looks and what gets checked by default. Saved locally in your browser.
         </p>
@@ -52,6 +58,42 @@ export function SettingsView({
               >
                 <Icon className="h-4 w-4" aria-hidden="true" />
                 {label}
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Easy reading size for every age */}
+      <section className="surface-elevated rounded-xl p-6 sm:p-8 space-y-4">
+        <div className="flex items-start gap-2.5">
+          <Type className="h-5 w-5 text-accent shrink-0 mt-0.5" aria-hidden="true" />
+          <div>
+            <h2 className="text-base font-semibold text-ink">Reading size</h2>
+            <p className="mt-0.5 text-sm text-ink-secondary">
+              Make text larger and easier to read on any screen.
+            </p>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap gap-2">
+          {sizeChoices.map(({ key, label, sample }) => {
+            const active = settings.readingSize === key;
+            return (
+              <button
+                key={key}
+                type="button"
+                onClick={() => onUpdate({ ...settings, readingSize: key })}
+                className={`inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium rounded-lg transition-colors duration-150 cursor-pointer ${
+                  active
+                    ? 'bg-accent text-surface'
+                    : 'bg-canvas text-ink-secondary hover:text-ink hover:bg-surface-hover'
+                }`}
+              >
+                <span>{label}</span>
+                <span className={`text-xs ${active ? 'opacity-80' : 'text-ink-muted'}`}>
+                  {sample}
+                </span>
               </button>
             );
           })}

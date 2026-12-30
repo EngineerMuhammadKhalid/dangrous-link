@@ -26,7 +26,7 @@ export function AdsAndTrapsView({ warnings, onInspectUrl }: AdsAndTrapsViewProps
   return (
     <section className="surface-elevated rounded-xl p-6 sm:p-8 space-y-6">
       <div className="pb-5 border-b border-rule">
-        <h1 className="text-2xl font-semibold text-ink">Ads, Pop-Ups &amp; Fake Buttons</h1>
+        <h1 className="text-xl font-semibold text-ink">Ads, Pop-Ups &amp; Fake Buttons</h1>
         <p className="mt-1.5 text-sm text-ink-secondary max-w-[62ch] leading-relaxed">
           Plain-language warnings for advertising redirects, fake download buttons, invisible links, notification prompts, and automatic jumps—without clicking any ads or submitting forms.
         </p>

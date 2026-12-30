@@ -47,7 +47,7 @@ export function HistoryCompareView({
       <section className="surface-elevated rounded-xl p-6 sm:p-8">
         <div className="flex flex-wrap items-start justify-between gap-4 pb-6 border-b border-rule">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-semibold text-ink">Scan History</h1>
+            <h1 className="text-xl sm:text-2xl font-semibold text-ink">Scan History</h1>
             <p className="mt-1 text-sm text-ink-secondary max-w-[58ch]">
               All previous checks stay saved locally in this browser. Pick any two scans to compare them side by side.
             </p>
@@ -167,7 +167,7 @@ export function HistoryCompareView({
       {compared.length === 2 && (
         <section className="surface-elevated rounded-xl p-6 sm:p-8">
           <div className="flex items-center justify-between gap-2 pb-5 border-b border-rule">
-            <h2 className="text-xl font-semibold text-ink">Side-by-side comparison</h2>
+            <h2 className="text-lg font-semibold text-ink">Side-by-side comparison</h2>
             <button
               type="button"
               onClick={() => setCompareIds([])}

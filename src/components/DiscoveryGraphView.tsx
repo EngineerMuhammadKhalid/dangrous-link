@@ -91,7 +91,7 @@ export function DiscoveryGraphView({
     <div className="space-y-8">
       <section className="surface-elevated rounded-xl p-6 sm:p-8 space-y-5">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-semibold text-ink">
+          <h1 className="text-xl sm:text-2xl font-semibold text-ink">
             Multi-Layer Link Discovery
           </h1>
           <p className="mt-1.5 text-sm text-ink-secondary max-w-[62ch] leading-relaxed">
@@ -193,7 +193,7 @@ export function DiscoveryGraphView({
         <section className="surface-elevated rounded-xl p-6 sm:p-8 space-y-6">
           <div className="flex flex-wrap items-baseline justify-between gap-2 pb-5 border-b border-rule">
             <div>
-              <h2 className="text-xl font-semibold text-ink">Discovered Link Tree</h2>
+              <h2 className="text-lg font-semibold text-ink">Discovered Link Tree</h2>
               <p className="mt-1 text-xs text-ink-secondary tabular-nums">
                 {graph.nodes.length} destinations discovered in {formatLatency(graph.durationMs)} · gray nodes are unknown or not inspected (never treated as safe).
               </p>

@@ -15,7 +15,7 @@ export function PageInspector({ result, onInspectNext }: PageInspectorProps) {
     <div className="space-y-8">
       <section aria-labelledby="page-inspector-heading" className="surface-elevated rounded-xl p-6 sm:p-8">
         <div className="pb-6 border-b border-rule">
-          <h2 id="page-inspector-heading" className="text-xl font-semibold text-ink">
+          <h2 id="page-inspector-heading" className="text-lg font-semibold text-ink">
             Safe Page Preview
           </h2>
           <p className="mt-1 text-sm text-ink-secondary max-w-[60ch]">

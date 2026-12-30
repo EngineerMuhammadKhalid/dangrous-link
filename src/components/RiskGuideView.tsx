@@ -56,7 +56,7 @@ export function RiskGuideView({ onBack }: RiskGuideViewProps) {
           Back to checker
         </button>
 
-        <h1 className="mt-5 text-3xl sm:text-4xl font-semibold text-ink leading-[1.14]">
+        <h1 className="mt-5 text-2xl sm:text-[1.75rem] font-semibold text-ink leading-[1.2]">
           How Link Detective checks if a link is safe
         </h1>
         <p className="mt-3 text-base text-ink-secondary max-w-[60ch] leading-relaxed">
@@ -88,7 +88,7 @@ export function RiskGuideView({ onBack }: RiskGuideViewProps) {
 
       {/* Hairline-ruled table on elevated surface */}
       <section className="surface-elevated rounded-xl p-6 sm:p-8">
-        <h2 className="text-xl font-semibold text-ink">Warning signs we look for</h2>
+        <h2 className="text-lg font-semibold text-ink">Warning signs we look for</h2>
         <p className="mt-1.5 text-sm text-ink-secondary max-w-[58ch]">
           Each warning sign found on a link adds points to its score, up to a maximum of 100.
         </p>

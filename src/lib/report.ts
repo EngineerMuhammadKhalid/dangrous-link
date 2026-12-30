@@ -104,10 +104,10 @@ export function exportRedirectMapSvg(result: ScanResult): void {
 
       return `
         <rect x="${padX}" y="${y}" width="${nodeWidth}" height="${nodeHeight}" rx="10" fill="${fill}" stroke="${stroke}" stroke-width="1.5" />
-        <text x="${padX + 16}" y="${y + 22}" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="${badgeColor}">${escapeXml(`${hop.index}. ${badge}`)}</text>
-        <text x="${padX + nodeWidth - 16}" y="${y + 22}" text-anchor="end" font-family="monospace" font-size="11" fill="#65656e">${escapeXml(hop.statusCode ? `Status ${hop.statusCode}` : 'Blocked')}</text>
-        <text x="${padX + 16}" y="${y + 44}" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#18181b">${escapeXml(hop.hostname)}</text>
-        <text x="${padX + 16}" y="${y + 62}" font-family="monospace" font-size="11" fill="#65656e">${escapeXml(shortUrl)}</text>
+        <text x="${padX + 16}" y="${y + 22}" font-family="Noto Sans, sans-serif" font-size="11" font-weight="600" fill="${badgeColor}">${escapeXml(`${hop.index}. ${badge}`)}</text>
+        <text x="${padX + nodeWidth - 16}" y="${y + 22}" text-anchor="end" font-family="Noto Sans, sans-serif" font-size="11" fill="#65656e">${escapeXml(hop.statusCode ? `Status ${hop.statusCode}` : 'Blocked')}</text>
+        <text x="${padX + 16}" y="${y + 44}" font-family="Noto Sans, sans-serif" font-size="14" font-weight="600" fill="#18181b">${escapeXml(hop.hostname)}</text>
+        <text x="${padX + 16}" y="${y + 62}" font-family="Noto Sans, sans-serif" font-size="11" fill="#65656e">${escapeXml(shortUrl)}</text>
         ${arrow}
       `;
     })
@@ -116,8 +116,8 @@ export function exportRedirectMapSvg(result: ScanResult): void {
   const svg = `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="${totalWidth}" height="${totalHeight}" viewBox="0 0 ${totalWidth} ${totalHeight}">
   <rect width="${totalWidth}" height="${totalHeight}" fill="#f6f5f1" />
-  <text x="${padX}" y="${padY}" font-family="Georgia, serif" font-size="20" font-weight="600" fill="#18181b">Link Detective — Redirect Map</text>
-  <text x="${padX}" y="${padY + 20}" font-family="system-ui, sans-serif" font-size="12" fill="#65656e">${escapeXml(result.finalHostname)} · ${result.summary.totalHops} stops · ${formatRiskLabel(result.overallRiskLevel)}</text>
+  <text x="${padX}" y="${padY}" font-family="Noto Sans, sans-serif" font-size="20" font-weight="600" fill="#18181b">Link Detective — Redirect Map</text>
+  <text x="${padX}" y="${padY + 20}" font-family="Noto Sans, sans-serif" font-size="12" fill="#65656e">${escapeXml(result.finalHostname)} · ${result.summary.totalHops} stops · ${formatRiskLabel(result.overallRiskLevel)}</text>
   ${nodesSvg}
 </svg>`;
 

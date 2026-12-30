@@ -7,6 +7,7 @@ const MAX_HISTORY_ITEMS = 25;
 
 export const DEFAULT_SETTINGS: UserSettings = {
   theme: 'light',
+  readingSize: 'standard',
   includeScriptUrls: true,
   followMetaRefresh: true,
   verifyDownloads: true,
@@ -121,6 +122,10 @@ export function loadSettings(): UserSettings {
         parsed.theme === 'dark' || parsed.theme === 'light' || parsed.theme === 'system'
           ? parsed.theme
           : DEFAULT_SETTINGS.theme,
+      readingSize:
+        parsed.readingSize === 'standard' || parsed.readingSize === 'large' || parsed.readingSize === 'xlarge'
+          ? parsed.readingSize
+          : DEFAULT_SETTINGS.readingSize,
       includeScriptUrls:
         typeof parsed.includeScriptUrls === 'boolean'
           ? parsed.includeScriptUrls

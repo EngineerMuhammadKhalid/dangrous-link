@@ -2,9 +2,9 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
-  --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-display: "Noto Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "Noto Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "Noto Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
 
   --color-canvas: var(--bg-canvas);
   --color-surface: var(--bg-surface);
@@ -93,12 +93,12 @@
   }
 
   h1, h2 {
-    font-family: var(--font-display);
+    font-family: var(--font-sans);
     text-wrap: balance;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.02em;
   }
 
-  h3, h4 {
+  h3, h4, code, pre, kbd, samp {
     font-family: var(--font-sans);
     letter-spacing: -0.01em;
   }

@@ -2,6 +2,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
 import { discoverRecursiveGraph, simulateButtonClick } from './server/discovery.ts';
+import { checkDomainTrust } from './server/domainTrust.ts';
 import { inspectUrl } from './server/inspector.ts';
 import { RISK_RULES } from './server/risk.ts';
 import { checkRateLimit, SafetyError } from './server/safety.ts';
@@ -201,6 +202,10 @@ async function startServer() {
 
   // Module 3: URL threat reputation check
   app.post('/api/check-reputation', express.json({ limit: '16kb' }), async (req, res) => {
+    if (!checkRateLimit(getClientIp(req))) {
+      res.status(429).json({ error: 'Rate limit reached. Please wait a minute.', code: 'RATE_LIMIT' });
+      return;
+    }
     const rawUrl = typeof (req.body as { url?: unknown })?.url === 'string' ? (req.body as { url: string }).url : '';
     if (!rawUrl.trim()) {
       res.status(400).json({ error: 'Please enter a URL.' });
@@ -211,6 +216,31 @@ async function startServer() {
       res.json(result);
     } catch {
       res.status(500).json({ error: 'Reputation check failed.' });
+    }
+  });
+
+  // Real Domain Age (ICANN RDAP), SSL Certificate (TLS), and DNS check
+  app.post('/api/domain-trust', express.json({ limit: '16kb' }), async (req, res) => {
+    if (!checkRateLimit(getClientIp(req))) {
+      res.status(429).json({ error: 'Rate limit reached. Please wait a minute.', code: 'RATE_LIMIT' });
+      return;
+    }
+    const rawUrl = typeof (req.body as { url?: unknown })?.url === 'string' ? (req.body as { url: string }).url : '';
+    if (!rawUrl.trim()) {
+      res.status(400).json({ error: 'Please enter a website address to check.', code: 'INVALID_URL' });
+      return;
+    }
+    try {
+      const trust = await checkDomainTrust(rawUrl.trim());
+      res.json(trust);
+    } catch (err) {
+      if (err instanceof SafetyError) {
+        const status = err.code === 'BLOCKED_ADDRESS' ? 403 : err.code === 'INVALID_URL' ? 400 : 502;
+        res.status(status).json({ error: err.message, code: err.code });
+        return;
+      }
+      console.error('Domain trust check error:', err);
+      res.status(500).json({ error: 'Could not check domain age and certificate right now.' });
     }
   });
 

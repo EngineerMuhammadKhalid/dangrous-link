@@ -2,10 +2,13 @@ import {
   AlertTriangle,
   ArrowDown,
   ArrowUpRight,
+  CalendarClock,
   Check,
   Clock,
   Copy,
+  Database,
   Download,
+  Eye,
   FileCode2,
   FileDown,
   FileJson,
@@ -14,32 +17,43 @@ import {
   Link2,
   Loader2,
   Menu,
+  MessageSquareText,
   Moon,
   Network,
   PlayCircle,
   Printer,
   Radar,
   Settings,
+  Share2,
   ShieldAlert,
   ShieldCheck,
+  Smartphone,
   Sun,
+  Type,
+  WifiOff,
   X,
 } from 'lucide-react';
 import { type FormEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AdsAndTrapsView } from './components/AdsAndTrapsView';
 import { DangerAlertSign } from './components/DangerAlertSign';
 import { DiscoveryGraphView } from './components/DiscoveryGraphView';
+import { DomainTrustView } from './components/DomainTrustView';
 import { DownloadGuardView } from './components/DownloadGuardView';
 import { DownloadInspector } from './components/DownloadInspector';
 import { HistoryCompareView } from './components/HistoryCompareView';
+import { InstallAppView, useOnlineStatus } from './components/InstallAppView';
 import { LinksTable } from './components/LinksTable';
+import { LookalikeCheckView } from './components/LookalikeCheckView';
+import { MessageScannerView } from './components/MessageScannerView';
 import { PageInspector } from './components/PageInspector';
 import { BatchScannerPanel, QrScannerPanel } from './components/QrAndBatchPanel';
 import { RedirectMap } from './components/RedirectMap';
 import { RiskGuideView } from './components/RiskGuideView';
 import { SafeSimulatorView } from './components/SafeSimulatorView';
+import { SafetyCardView } from './components/SafetyCardView';
 import { ScanSkeleton } from './components/ScanSkeleton';
 import { SettingsView } from './components/SettingsView';
+import { ThreatFeedsView } from './components/ThreatFeedsView';
 import {
   formatLatency,
   formatRelativeTime,
@@ -69,6 +83,12 @@ import type {
 type NavView =
   | 'home'
   | 'scanner'
+  | 'message-scanner'
+  | 'domain-trust'
+  | 'lookalike'
+  | 'safety-card'
+  | 'threat-feeds'
+  | 'install-app'
   | 'redirects'
   | 'layer-graph'
   | 'hidden-links'
@@ -106,6 +126,7 @@ export default function App() {
   const inputRef = useRef<HTMLInputElement | null>(null);
 
   const livePreCheck = useMemo(() => preCheckPastedUrl(urlInput), [urlInput]);
+  const isOnline = useOnlineStatus();
 
   // Sync light/dark theme class on <html>
   useEffect(() => {
@@ -129,6 +150,32 @@ export default function App() {
     return () => mq.removeEventListener('change', handler);
   }, [settings.theme]);
 
+  // Apply easy-reading text size globally
+  useEffect(() => {
+    const px =
+      settings.readingSize === 'xlarge'
+        ? '20px'
+        : settings.readingSize === 'large'
+          ? '18px'
+          : '16px';
+    document.documentElement.style.fontSize = px;
+  }, [settings.readingSize]);
+
+  // Handle incoming PWA Share Target query parameters
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const sharedUrl = params.get('shared_url') || params.get('url');
+    const sharedText = params.get('shared_text');
+    if (sharedUrl && sharedUrl.trim()) {
+      setUrlInput(sharedUrl.trim());
+      setActiveView('scanner');
+      window.history.replaceState({}, '', window.location.pathname);
+    } else if (sharedText && sharedText.trim()) {
+      setActiveView('message-scanner');
+      window.history.replaceState({}, '', window.location.pathname);
+    }
+  }, []);
+
   useEffect(() => {
     return () => {
       if (toastTimerRef.current !== null) window.clearTimeout(toastTimerRef.current);
@@ -143,6 +190,23 @@ export default function App() {
   const toggleQuickTheme = () => {
     const currentlyDark = document.documentElement.classList.contains('dark');
     updateSettings({ ...settings, theme: currentlyDark ? 'light' : 'dark' });
+  };
+
+  const cycleReadingSize = () => {
+    const next =
+      settings.readingSize === 'standard'
+        ? 'large'
+        : settings.readingSize === 'large'
+          ? 'xlarge'
+          : 'standard';
+    updateSettings({ ...settings, readingSize: next });
+    showToast(
+      next === 'xlarge'
+        ? 'Text size: Extra Large'
+        : next === 'large'
+          ? 'Text size: Large'
+          : 'Text size: Standard'
+    );
   };
 
   const showToast = useCallback((message: string) => {
@@ -255,6 +319,10 @@ export default function App() {
   const navItems: { id: NavView; label: string; icon: typeof Home; badge?: number }[] = [
     { id: 'home', label: 'Security Dashboard', icon: Home },
     { id: 'scanner', label: 'Link Scanner', icon: Radar },
+    { id: 'message-scanner', label: 'Message Scanner', icon: MessageSquareText },
+    { id: 'domain-trust', label: 'Domain & SSL', icon: CalendarClock },
+    { id: 'lookalike', label: 'Lookalike Check', icon: Eye },
+    { id: 'safety-card', label: 'Safety Card', icon: Share2 },
     {
       id: 'layer-graph',
       label: 'Layer Discovery',
@@ -287,6 +355,8 @@ export default function App() {
     { id: 'download-guard', label: 'Download Guard', icon: ShieldCheck },
     { id: 'simulator', label: 'Safe Simulator', icon: PlayCircle },
     { id: 'page-preview', label: 'Page Inspector', icon: FileCode2 },
+    { id: 'threat-feeds', label: 'Threat Feeds', icon: Database },
+    { id: 'install-app', label: 'Install App', icon: Smartphone },
     {
       id: 'history',
       label: 'Scan History',
@@ -514,7 +584,7 @@ export default function App() {
           <p className="text-xs text-ink-muted tabular-nums">
             Analyzed {formatRelativeTime(result.scannedAt)} · {formatLatency(result.totalDurationMs)}
           </p>
-          <h2 className="text-2xl font-semibold text-ink truncate">
+          <h2 className="text-lg sm:text-xl font-semibold text-ink truncate">
             {result.pageTitle || result.finalHostname}
           </h2>
           <p className="text-xs font-mono text-ink-secondary break-all">
@@ -753,7 +823,7 @@ export default function App() {
 
   const requireResultPrompt = (sectionName: string) => (
     <div className="surface-elevated rounded-xl p-8 max-w-xl">
-      <h1 className="text-2xl font-semibold text-ink">{sectionName}</h1>
+      <h1 className="text-xl font-semibold text-ink">{sectionName}</h1>
       <p className="mt-2 text-sm text-ink-secondary leading-relaxed">
         Paste and analyze a link first to explore its {sectionName.toLowerCase()}.
       </p>
@@ -768,7 +838,7 @@ export default function App() {
   );
 
   const sidebarContent = (
-    <nav aria-label="Main navigation" className="flex h-full flex-col bg-surface-muted border-r border-rule/80 px-3 py-5">
+    <nav aria-label="Main navigation" className="flex h-full flex-col bg-surface-muted border-r border-rule/80 px-3 py-5 overflow-y-auto">
       <ul className="space-y-1 flex-1">
         {navItems.map(({ id, label, icon: Icon, badge }) => {
           const active = activeView === id;
@@ -826,7 +896,24 @@ export default function App() {
           </button>
         </div>
 
-        <div className="flex items-center gap-2.5 shrink-0">
+        <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={cycleReadingSize}
+            aria-label="Change reading text size"
+            title="Change reading text size"
+            className="inline-flex items-center gap-1.5 px-2.5 py-2 text-xs font-medium text-ink-secondary hover:text-ink hover:bg-surface-muted rounded-lg transition-colors duration-150 cursor-pointer"
+          >
+            <Type className="h-4 w-4" aria-hidden="true" />
+            <span className="hidden sm:inline">
+              {settings.readingSize === 'xlarge'
+                ? 'Text XL'
+                : settings.readingSize === 'large'
+                  ? 'Text L'
+                  : 'Text'}
+            </span>
+          </button>
+
           <button
             type="button"
             onClick={toggleQuickTheme}
@@ -892,10 +979,19 @@ export default function App() {
         {/* Main Workspace */}
         <main className="flex-1 min-w-0 px-5 sm:px-10 py-8 sm:py-12">
           <div className="max-w-4xl mx-auto space-y-10">
+            {!isOnline && (
+              <div
+                role="status"
+                className="flex items-center gap-3 px-4 py-3 rounded-xl bg-risk-caution-bg text-ink text-sm"
+              >
+                <WifiOff className="h-5 w-5 text-risk-caution shrink-0" aria-hidden="true" />
+                <span>You are offline. Saved history, Message Scanner, Lookalike Check, and instant paste checks still work.</span>
+              </div>
+            )}
             {activeView === 'home' && (
               <>
                 <section className="max-w-3xl">
-                  <h1 className="text-[2.1rem] sm:text-[2.85rem] font-semibold text-ink leading-[1.12] tracking-[-0.03em]">
+                  <h1 className="text-[1.75rem] sm:text-[2.15rem] font-semibold text-ink leading-[1.18] tracking-[-0.025em]">
                     Discover What&apos;s Behind Every Link.
                   </h1>
                   <p className="mt-4 text-base text-ink-secondary max-w-[58ch] leading-relaxed">
@@ -926,7 +1022,7 @@ export default function App() {
                     className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 pt-10 border-t border-rule items-start"
                   >
                     <div className="md:col-span-6 space-y-5">
-                      <h2 id="how-it-works-heading" className="text-2xl font-semibold text-ink">
+                      <h2 id="how-it-works-heading" className="text-lg sm:text-xl font-semibold text-ink">
                         How It Works
                       </h2>
                       <p className="text-base text-ink-secondary leading-relaxed max-w-[46ch]">
@@ -993,7 +1089,7 @@ export default function App() {
             {activeView === 'scanner' && (
               <div className="space-y-8">
                 <div>
-                  <h1 className="text-2xl sm:text-3xl font-semibold text-ink">Link Scanner</h1>
+                  <h1 className="text-xl sm:text-2xl font-semibold text-ink">Link Scanner</h1>
                   <p className="mt-1.5 text-sm text-ink-secondary max-w-[60ch]">
                     Analyze a single URL, check up to 10 links in a batch, or decode a QR code image before visiting it.
                   </p>
@@ -1003,6 +1099,37 @@ export default function App() {
                 {!isScanning && activeResult && renderReportHeader(activeResult)}
               </div>
             )}
+
+            {activeView === 'message-scanner' && (
+              <MessageScannerView
+                onInspectUrl={(url) => void runInspection(url, 'home')}
+              />
+            )}
+
+            {activeView === 'domain-trust' && (
+              <DomainTrustView
+                initialUrl={activeResult?.finalUrl || urlInput}
+              />
+            )}
+
+            {activeView === 'lookalike' && (
+              <LookalikeCheckView
+                initialUrl={activeResult?.finalUrl || urlInput}
+                onInspectUrl={(url) => void runInspection(url, 'home')}
+              />
+            )}
+
+            {activeView === 'safety-card' && (
+              <SafetyCardView
+                result={activeResult}
+                onCopy={(text, label) => void copyToClipboard(text, label)}
+                onGoToScanner={() => navigate('scanner')}
+              />
+            )}
+
+            {activeView === 'threat-feeds' && <ThreatFeedsView />}
+
+            {activeView === 'install-app' && <InstallAppView />}
 
             {activeView === 'redirects' &&
               (isScanning ? (
