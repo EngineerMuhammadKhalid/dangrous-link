@@ -9,6 +9,7 @@ import {
   Upload,
 } from 'lucide-react';
 import { type ChangeEvent, useRef, useState } from 'react';
+import { apiUrl, getApiErrorMessage } from '../lib/api';
 import { formatFileSize } from '../lib/format';
 import type { FileScanResult, GuardVerdict, ThreatCheckResult } from '../types/inspector';
 
@@ -65,7 +66,7 @@ export function DownloadGuardView({ activeReputation, onCopy }: DownloadGuardVie
       }
       const contentBase64 = btoa(binary);
 
-      const res = await fetch('/api/scan-file', {
+      const res = await fetch(apiUrl('/api/scan-file'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -82,7 +83,7 @@ export function DownloadGuardView({ activeReputation, onCopy }: DownloadGuardVie
       }
       setScanResult(data as FileScanResult);
     } catch {
-      setError('Could not inspect that file right now.');
+      setError(getApiErrorMessage('Could not inspect that file right now.'));
     } finally {
       setIsScanning(false);
       if (fileRef.current) fileRef.current.value = '';

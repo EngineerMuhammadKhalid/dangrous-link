@@ -1,5 +1,6 @@
 import { ArrowLeft } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { apiUrl, getApiErrorMessage } from '../lib/api';
 import type { RiskRuleInfo } from '../types/inspector';
 
 interface RiskGuideViewProps {
@@ -21,7 +22,7 @@ export function RiskGuideView({ onBack }: RiskGuideViewProps) {
 
   useEffect(() => {
     let cancelled = false;
-    fetch('/api/risk-rules')
+    fetch(apiUrl('/api/risk-rules'))
       .then((res) => {
         if (!res.ok) throw new Error('Unable to load scoring rules');
         return res.json() as Promise<{ rules: RiskRuleInfo[] }>;
@@ -34,7 +35,7 @@ export function RiskGuideView({ onBack }: RiskGuideViewProps) {
       })
       .catch(() => {
         if (!cancelled) {
-          setError('Could not load the safety guide right now. Please try again.');
+          setError(getApiErrorMessage('Could not load the safety guide right now. Please try again.'));
           setLoading(false);
         }
       });

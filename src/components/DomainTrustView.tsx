@@ -11,6 +11,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { type FormEvent, useState } from 'react';
+import { apiUrl, getApiErrorMessage } from '../lib/api';
 import type { DomainTrustResult } from '../types/inspector';
 
 interface DomainTrustViewProps {
@@ -39,7 +40,7 @@ export function DomainTrustView({ initialUrl = '' }: DomainTrustViewProps) {
     setLoading(true);
     setError(null);
     try {
-      const res = await fetch('/api/domain-trust', {
+      const res = await fetch(apiUrl('/api/domain-trust'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ url: trimmed }),
@@ -51,7 +52,7 @@ export function DomainTrustView({ initialUrl = '' }: DomainTrustViewProps) {
       }
       setResult(data);
     } catch {
-      setError('Could not reach the checking service. Please try again.');
+      setError(getApiErrorMessage('Could not reach the checking service. Please try again.'));
     } finally {
       setLoading(false);
     }

@@ -1,5 +1,6 @@
 import { AlertTriangle, CornerDownRight, GitBranch, Loader2 } from 'lucide-react';
 import { useState } from 'react';
+import { apiUrl, getApiErrorMessage } from '../lib/api';
 import { formatLatency, truncateMiddle } from '../lib/format';
 import type {
   DiscoveryGraphResult,
@@ -58,7 +59,7 @@ export function DiscoveryGraphView({
     setSelectedNodeId(null);
 
     try {
-      const res = await fetch('/api/discover-graph', {
+      const res = await fetch(apiUrl('/api/discover-graph'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -74,7 +75,7 @@ export function DiscoveryGraphView({
       }
       setGraph(data as DiscoveryGraphResult);
     } catch {
-      setError('Could not reach the discovery service.');
+      setError(getApiErrorMessage('Could not reach the discovery service.'));
     } finally {
       setIsRunning(false);
     }

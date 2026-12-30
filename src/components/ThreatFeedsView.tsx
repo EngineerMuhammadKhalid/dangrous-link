@@ -7,6 +7,7 @@ import {
   ShieldAlert,
 } from 'lucide-react';
 import { type FormEvent, useEffect, useState } from 'react';
+import { apiUrl, getApiErrorMessage } from '../lib/api';
 import type { ThreatCheckResult } from '../types/inspector';
 
 export function ThreatFeedsView() {
@@ -24,7 +25,7 @@ export function ThreatFeedsView() {
     setLoading(true);
     setError(null);
     try {
-      const res = await fetch('/api/check-reputation', {
+      const res = await fetch(apiUrl('/api/check-reputation'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ url: trimmed }),
@@ -36,7 +37,7 @@ export function ThreatFeedsView() {
       }
       setResult(data);
     } catch {
-      setError('Could not reach the threat feed check service.');
+      setError(getApiErrorMessage('Could not reach the threat feed check service.'));
     } finally {
       setLoading(false);
     }

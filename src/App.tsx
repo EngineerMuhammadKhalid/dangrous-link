@@ -54,6 +54,7 @@ import { SafetyCardView } from './components/SafetyCardView';
 import { ScanSkeleton } from './components/ScanSkeleton';
 import { SettingsView } from './components/SettingsView';
 import { ThreatFeedsView } from './components/ThreatFeedsView';
+import { apiUrl, getApiErrorMessage } from './lib/api';
 import {
   formatLatency,
   formatRelativeTime,
@@ -260,7 +261,7 @@ export default function App() {
       setIsScanning(true);
 
       try {
-        const res = await fetch('/api/inspect', {
+        const res = await fetch(apiUrl('/api/inspect'), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -284,7 +285,11 @@ export default function App() {
         setActiveResult(payload);
         setHistory((prev) => addResultToHistory(prev, payload));
       } catch {
-        setScanError('Could not reach the Link Detective service. Check your connection and try again.');
+        setScanError(
+          getApiErrorMessage(
+            'Could not reach the Link Detective service. Check your connection and try again.'
+          )
+        );
       } finally {
         setIsScanning(false);
       }

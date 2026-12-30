@@ -1,5 +1,6 @@
 import { AlertTriangle, Loader2, PlayCircle } from 'lucide-react';
 import { type FormEvent, useState } from 'react';
+import { apiUrl, getApiErrorMessage } from '../lib/api';
 import type { PageButtonInfo, SimulationResult } from '../types/inspector';
 
 interface SafeSimulatorViewProps {
@@ -30,7 +31,7 @@ export function SafeSimulatorView({ sourceDomain, buttons }: SafeSimulatorViewPr
     setError(null);
     setIsRunning(true);
     try {
-      const res = await fetch('/api/simulate-button', {
+      const res = await fetch(apiUrl('/api/simulate-button'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -45,7 +46,7 @@ export function SafeSimulatorView({ sourceDomain, buttons }: SafeSimulatorViewPr
       }
       setResult(data as SimulationResult);
     } catch {
-      setError('Could not reach the simulator service.');
+      setError(getApiErrorMessage('Could not reach the simulator service.'));
     } finally {
       setIsRunning(false);
     }

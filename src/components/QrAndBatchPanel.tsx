@@ -1,6 +1,7 @@
 import jsQR from 'jsqr';
 import { AlertTriangle, CheckCircle2, Loader2, QrCode, Upload } from 'lucide-react';
 import { type ChangeEvent, useMemo, useRef, useState } from 'react';
+import { apiUrl, getApiErrorMessage } from '../lib/api';
 import { riskTextClass, shortRiskLabel } from '../lib/format';
 import { preCheckPastedUrl } from '../lib/urlPreCheck';
 import type { InspectApiError, InspectOptions, ScanResult } from '../types/inspector';
@@ -245,7 +246,7 @@ export function BatchScannerPanel({
       );
 
       try {
-        const res = await fetch('/api/inspect', {
+        const res = await fetch(apiUrl('/api/inspect'), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ url: targetUrl, ...options }),
@@ -269,7 +270,7 @@ export function BatchScannerPanel({
       } catch {
         setItems((prev) =>
           prev.map((item, idx) =>
-            idx === i ? { ...item, status: 'error', error: 'Connection failed.' } : item
+            idx === i ? { ...item, status: 'error', error: getApiErrorMessage('Connection failed.') } : item
           )
         );
       }
